@@ -14,7 +14,7 @@ const safeJSON = (s,fb=null) => { try{return JSON.parse(s);}catch{return fb;} };
 //   2. Go to Account → API Keys → Create Key (type: Master)
 //   3. Paste your key below — replace the empty string
 //
-const JBIN_KEY = "$2a$10$s9C.7DCawUEwgbfb3.YeyeOGV1GmiOfLLTZm2uNCmcMmP6UlgQi1e";  // ← paste your JSONBin Master API key here
+const JBIN_KEY = "";  // ← paste your JSONBin Master API key here
 const JBIN_URL = "https://api.jsonbin.io/v3";
 
 // Returns true when running in Claude's artifact sandbox
