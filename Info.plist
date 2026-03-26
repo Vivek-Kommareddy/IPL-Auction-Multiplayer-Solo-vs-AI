@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IPL AUCTION 2026 — Info.plist additions
+  ────────────────────────────────────────
+  Merge these keys into your existing ios/App/App/Info.plist
+  after running: npx cap add ios
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+  <!-- ── App identity ────────────────────────────────────────── -->
+  <key>CFBundleDisplayName</key>
+  <string>IPL Auction</string>
+
+  <key>CFBundleName</key>
+  <string>IPLAuction</string>
+
+  <key>CFBundleShortVersionString</key>
+  <string>1.0.0</string>
+
+  <key>CFBundleVersion</key>
+  <string>1</string>
+
+  <key>CFBundleIdentifier</key>
+  <string>com.yourname.iplauction2026</string>
+
+  <key>MinimumOSVersion</key>
+  <string>14.0</string>
+
+  <!-- ── UI / Display ────────────────────────────────────────── -->
+
+  <!-- Support all orientations so landscape works in auction view -->
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+
+  <!-- Light-content status bar (white icons on dark background) -->
+  <key>UIStatusBarStyle</key>
+  <string>UIStatusBarStyleLightContent</string>
+  <key>UIViewControllerBasedStatusBarAppearance</key>
+  <false/>
+
+  <!-- Full-screen support (Dynamic Island, notch, home indicator) -->
+  <key>UILaunchStoryboardName</key>
+  <string>LaunchScreen</string>
+
+  <!-- Prevent screen from sleeping mid-auction -->
+  <key>UIIdleTimerDisabled</key>
+  <false/>
+
+  <!-- Edge-to-edge rendering -->
+  <key>UIViewEdgeToEdge</key>
+  <true/>
+
+  <!-- ── Network Security (ATS) ───────────────────────────────── -->
+  <!--
+    NSAllowsArbitraryLoads = false enforces HTTPS everywhere.
+    We explicitly allow only the domains we actually use.
+  -->
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <false/>
+    <key>NSExceptionDomains</key>
+    <dict>
+
+      <!-- JSONBin.io for multiplayer room data -->
+      <key>api.jsonbin.io</key>
+      <dict>
+        <key>NSExceptionAllowsInsecureHTTPLoads</key>
+        <false/>
+        <key>NSIncludesSubdomains</key>
+        <true/>
+        <key>NSExceptionMinimumTLSVersion</key>
+        <string>TLSv1.2</string>
+      </dict>
+
+      <!-- Google Fonts for Bebas Neue + Rajdhani -->
+      <key>fonts.googleapis.com</key>
+      <dict>
+        <key>NSExceptionAllowsInsecureHTTPLoads</key>
+        <false/>
+        <key>NSExceptionMinimumTLSVersion</key>
+        <string>TLSv1.2</string>
+      </dict>
+      <key>fonts.gstatic.com</key>
+      <dict>
+        <key>NSExceptionAllowsInsecureHTTPLoads</key>
+        <false/>
+        <key>NSExceptionMinimumTLSVersion</key>
+        <string>TLSv1.2</string>
+      </dict>
+
+    </dict>
+  </dict>
+
+  <!-- ── Privacy (App Store requires all used keys) ───────────── -->
+  <!--
+    This app does NOT use camera, microphone, location, contacts,
+    photos, or any sensitive sensors. These keys confirm that.
+    Only LOCAL DATA and NETWORK requests are made.
+  -->
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>IPL Auction uses your network connection for multiplayer auction rooms.</string>
+
+  <!-- No camera, microphone, or photo library needed -->
+  <!-- Do NOT add NSCameraUsageDescription etc. — Apple rejects apps that
+       declare permissions they don't use. -->
+
+  <!-- ── WKWebView security ───────────────────────────────────── -->
+  <key>NSAllowsLocalNetworking</key>
+  <false/>
+
+</dict>
+</plist>

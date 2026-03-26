@@ -1,0 +1,1 @@
+var e=(e,t,n)=>new Promise((r,o)=>{var s=e=>{try{i(n.next(e))}catch(t){o(t)}},a=e=>{try{i(n.throw(e))}catch(t){o(t)}},i=e=>e.done?r(e.value):Promise.resolve(e.value).then(s,a);i((n=n.apply(e,t)).next())});import{W as t}from"./index-D5Ds9C5E.js";class n extends t{show(t){return e(this,null,function*(){})}hide(t){return e(this,null,function*(){})}}export{n as SplashScreenWeb};

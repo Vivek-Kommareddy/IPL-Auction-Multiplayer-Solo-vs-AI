@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- iOS viewport - viewport-fit=cover enables safe area insets -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover,
+             user-scalable=no, maximum-scale=1.0, minimum-scale=1.0" />
+
+  <!-- iOS Web App capabilities -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IPL Auction" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#07070f" />
+
+  <!-- Security headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+  <!-- Content Security Policy: only allow known-good sources -->
+  <meta http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline';
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src https://fonts.gstatic.com data:;
+      img-src 'self' data: blob:;
+      connect-src 'self' https://api.jsonbin.io https://fonts.googleapis.com https://fonts.gstatic.com;
+      media-src 'none';
+      object-src 'none';
+      frame-src 'none';
+    " />
+
+  <title>IPL Auction 2026</title>
+
+  <!-- Preconnect for faster font loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- App icons - place these in /public -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+
+  <style>
+    /* Prevent flash of unstyled content */
+    html, body, #root {
+      margin: 0;
+      padding: 0;
+      background: #07070f;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    /* Hide until React mounts */
+    #root:empty::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 40px;
+      margin: 45vh auto;
+      border: 3px solid #FFD700;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <script type="module" crossorigin src="/assets/index-CCsnmV0z.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
